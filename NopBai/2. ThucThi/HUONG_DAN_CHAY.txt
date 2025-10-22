@@ -1,0 +1,130 @@
+================================================================================
+                    HƯỚNG DẪN CHẠY DỰ ÁN PIZZA ONLINE
+================================================================================
+
+YÊU CẦU HỆ THỐNG:
+- Node.js phiên bản 18 trở lên
+- NPM phiên bản 9 trở lên
+- Hệ điều hành: Windows/MacOS/Linux
+- Trình duyệt: Chrome, Firefox, Safari, Edge (phiên bản mới)
+
+================================================================================
+                    CÁCH 1: CHẠY NHANH (Khuyến nghị)
+================================================================================
+
+WINDOWS:
+1. Double-click vào file: RUN_PROJECT.bat
+2. Chờ khoảng 1-2 phút để cài đặt và khởi động
+3. Trình duyệt sẽ tự động mở http://localhost:5173
+
+MACOS/LINUX:
+1. Mở Terminal tại thư mục này
+2. Chạy lệnh: chmod +x run_project.sh
+3. Chạy lệnh: ./run_project.sh
+
+================================================================================
+                    CÁCH 2: CHẠY THỦ CÔNG (Step by step)
+================================================================================
+
+BƯỚC 1: MỞ TERMINAL/COMMAND PROMPT
+- Windows: Nhấn Win+R, gõ "cmd", Enter
+- Mac: Nhấn Cmd+Space, gõ "terminal", Enter
+
+BƯỚC 2: DI CHUYỂN VÀO THỨ MỤC DỰ ÁN
+cd "đường/dẫn/đến/1. Source"
+
+BƯỚC 3: CÀI ĐẶT DEPENDENCIES (Chỉ lần đầu)
+npm install
+cd server && npm install
+cd ../client && npm install
+cd ..
+
+BƯỚC 4: SETUP DATABASE (Chỉ lần đầu)
+npm run db:migrate
+npm run db:seed
+
+BƯỚC 5: CHẠY DỰ ÁN
+npm run dev
+
+BƯỚC 6: MỞ TRÌNH DUYỆT
+Truy cập: http://localhost:5173
+
+================================================================================
+                    KIỂM TRA API (Tùy chọn)
+================================================================================
+
+Backend API chạy tại: http://localhost:3000
+
+Test endpoints:
+- GET  http://localhost:3000/api/pizzas      (Danh sách pizza)
+- GET  http://localhost:3000/api/toppings    (Danh sách topping)
+- GET  http://localhost:3000/api/health      (Kiểm tra server)
+
+================================================================================
+                    THOÁT CHƯƠNG TRÌNH
+================================================================================
+
+- Nhấn Ctrl+C trong terminal/command prompt
+- Hoặc đóng cửa sổ terminal
+
+================================================================================
+                    XỬ LÝ LỖI THƯỜNG GẶP
+================================================================================
+
+LỖI: "Port 3000 already in use"
+→ Giải pháp: Tắt ứng dụng đang dùng port 3000 hoặc đổi port trong file .env
+
+LỖI: "npm not found"
+→ Giải pháp: Cài đặt Node.js từ https://nodejs.org
+
+LỖI: "Module not found"
+→ Giải pháp: Chạy lại lệnh npm install
+
+LỖI: Database bị lỗi
+→ Giải pháp: 
+   cd server
+   rm pizza.db
+   cd ..
+   npm run db:migrate
+   npm run db:seed
+
+================================================================================
+                    TÍNH NĂNG DEMO
+================================================================================
+
+1. TRANG CHỦ (/)
+   - Banner giới thiệu
+   - CTA buttons
+
+2. MENU PIZZA (/pizzas)
+   - 6 loại pizza với hình ảnh
+   - Chọn size: S/M/L
+   - Thêm toppings (10 loại)
+   - Thêm vào giỏ hàng
+
+3. ĐẶT HÀNG (/order)
+   - Xem giỏ hàng
+   - Undo/Redo xóa sản phẩm
+   - Chọn phương thức vận chuyển
+   - Chọn phương thức thanh toán
+   - Điền thông tin khách hàng
+   - Đặt hàng
+
+4. GIỚI THIỆU (/about)
+   - Thông tin cửa hàng
+   - Giá trị cốt lõi
+
+================================================================================
+                    LIÊN HỆ HỖ TRỢ
+================================================================================
+
+MSSV: 2212485
+Họ tên: Đỗ Trung Tú
+Email: [email của bạn]
+
+================================================================================
+
+
+
+
+

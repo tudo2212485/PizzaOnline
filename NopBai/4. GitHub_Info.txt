@@ -1,0 +1,92 @@
+================================================================================
+                    THÔNG TIN DỰ ÁN PIZZA ONLINE
+================================================================================
+
+MSSV: 2212485
+Họ tên: Đỗ Trung Tú
+Tên dự án: Pizza Online - Hệ thống đặt pizza trực tuyến
+Môn: Mẫu Thiết Kế (Design Patterns)
+
+================================================================================
+                        CÔNG NGHỆ SỬ DỤNG
+================================================================================
+
+FRONTEND:
+- React 18
+- Vite (Build tool)
+- TailwindCSS (Styling)
+- React Router (Routing)
+- Axios (HTTP Client)
+
+BACKEND:
+- Node.js + Express.js
+- SQLite (Database)
+- Knex.js (Query Builder & Migration)
+- Better-sqlite3 (Driver)
+
+TESTING:
+- Jest (Unit Testing)
+
+================================================================================
+                    DESIGN PATTERNS ĐÃ ÁP DỤNG
+================================================================================
+
+1. FACTORY METHOD PATTERN
+   - Vị trí: server/src/domain/factory/PizzaFactory.js
+   - Mục đích: Tạo đối tượng Pizza với các size khác nhau (S/M/L)
+
+2. DECORATOR PATTERN
+   - Vị trí: server/src/domain/decorator/
+   - Mục đích: Thêm toppings động vào pizza, có thể chain nhiều decorators
+
+3. STRATEGY PATTERN
+   - Vị trí: server/src/domain/strategy/
+   - Mục đích: Tính phí vận chuyển (Standard/Express) và thanh toán (COD/MoMo)
+
+4. OBSERVER PATTERN
+   - Vị trí: server/src/domain/observer/ và client/src/services/
+   - Mục đích: Cập nhật real-time giỏ hàng qua EventBus (Pub/Sub)
+
+5. REPOSITORY PATTERN
+   - Vị trí: server/src/infra/repositories/
+   - Mục đích: Tách biệt data access khỏi business logic
+
+================================================================================
+                        LINK GITHUB (Nếu có)
+================================================================================
+
+Repository: [Điền link GitHub nếu có]
+Demo Link: http://localhost:5173 (Local)
+API Docs: http://localhost:3000/api (Local)
+
+================================================================================
+                        TÍNH NĂNG CHÍNH
+================================================================================
+
+✅ Xem danh sách pizza với hình ảnh
+✅ Tùy chỉnh size (S/M/L) và thêm toppings
+✅ Giỏ hàng real-time với Observer pattern
+✅ Undo/Redo cho thao tác xóa sản phẩm
+✅ Chọn phương thức vận chuyển (Tiêu chuẩn/Nhanh)
+✅ Chọn phương thức thanh toán (Tiền mặt/MoMo)
+✅ Đặt hàng và xem chi tiết đơn hàng
+✅ Server-side price validation (bảo mật)
+✅ Responsive design (mobile-friendly)
+✅ Giao diện 100% tiếng Việt
+
+================================================================================
+                        GHI CHÚ
+================================================================================
+
+- Tất cả Design Patterns được implement đầy đủ và hoạt động
+- Code được tổ chức theo Clean Architecture
+- Có Unit Tests cho PriceCalculator
+- Database migrations và seeds hoàn chỉnh
+- Documentation đầy đủ trong README.md
+
+================================================================================
+
+
+
+
+

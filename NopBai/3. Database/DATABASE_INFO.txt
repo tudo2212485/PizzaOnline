@@ -1,0 +1,180 @@
+================================================================================
+                    THÔNG TIN DATABASE - PIZZA ONLINE
+================================================================================
+
+LOẠI DATABASE: SQLite
+FILE DATABASE: pizza.db
+QUẢN LÝ: Knex.js (Migration & Seeding)
+
+================================================================================
+                    CẤU TRÚC BẢNG (7 TABLES)
+================================================================================
+
+1. PIZZAS
+   - id (Primary Key)
+   - name (Tên pizza)
+   - description (Mô tả)
+   - base_price (Giá cơ bản - Size S)
+   - image_url (Link hình ảnh)
+   - created_at, updated_at
+
+2. PIZZA_SIZES
+   - id (Primary Key)
+   - pizza_id (Foreign Key → pizzas.id)
+   - size (S/M/L)
+   - size_factor (1.0/1.3/1.6)
+
+3. TOPPINGS
+   - id (Primary Key)
+   - name (Tên topping)
+   - price (Giá topping)
+   - created_at, updated_at
+
+4. CUSTOMERS
+   - id (Primary Key)
+   - name (Tên khách hàng)
+   - phone (Số điện thoại)
+   - email (Email)
+   - address (Địa chỉ)
+   - created_at, updated_at
+
+5. ORDERS
+   - id (Primary Key)
+   - customer_id (Foreign Key → customers.id)
+   - status (Trạng thái đơn hàng)
+   - shipping_method (standard/express)
+   - payment_method (cod/momo)
+   - subtotal (Tạm tính)
+   - discount (Giảm giá)
+   - shipping_fee (Phí vận chuyển)
+   - total (Tổng cộng)
+   - created_at
+
+6. ORDER_ITEMS
+   - id (Primary Key)
+   - order_id (Foreign Key → orders.id)
+   - pizza_id (Foreign Key → pizzas.id)
+   - size (S/M/L)
+   - quantity (Số lượng)
+   - unit_price (Đơn giá)
+
+7. ORDER_ITEM_TOPPINGS
+   - order_item_id (Foreign Key → order_items.id)
+   - topping_id (Foreign Key → toppings.id)
+   - Primary Key: (order_item_id, topping_id)
+
+================================================================================
+                    DỮ LIỆU MẪU (SEED DATA)
+================================================================================
+
+PIZZAS: 6 loại
+1. Pizza Margherita      - 60,000đ (S)
+2. Pizza Pepperoni       - 90,000đ (S)
+3. Pizza Hawaii          - 80,000đ (S)
+4. Pizza Gà BBQ          - 100,000đ (S)
+5. Pizza Chay            - 50,000đ (S)
+6. Pizza Hải Sản         - 150,000đ (S)
+
+SIZES: 3 size cho mỗi pizza
+- S (Small):  x1.0 (base price)
+- M (Medium): x1.3 (+ 30%)
+- L (Large):  x1.6 (+ 60%)
+
+TOPPINGS: 10 loại
+1. Phô Mai Thêm          - 20,000đ
+2. Nấm Tươi              - 15,000đ
+3. Xúc Xích Pepperoni    - 25,000đ
+4. Xúc Xích              - 25,000đ
+5. Hành Tây              - 10,000đ
+6. Ô Liu Đen             - 15,000đ
+7. Ớt Chuông Xanh        - 15,000đ
+8. Dứa                   - 15,000đ
+9. Thịt Xông Khói        - 30,000đ
+10. Húng Quế Tươi        - 10,000đ
+
+================================================================================
+                    MIGRATIONS (VỊ TRÍ FILE)
+================================================================================
+
+Thư mục: server/migrations/
+
+1. 20231201000000_create_pizzas.js
+2. 20231201000001_create_pizza_sizes.js
+3. 20231201000002_create_toppings.js
+4. 20231201000003_create_customers.js
+5. 20231201000004_create_orders.js
+6. 20231201000005_create_order_items.js
+7. 20231201000006_create_order_item_toppings.js
+8. 20231201000007_add_image_to_pizzas.js
+
+================================================================================
+                    SEED FILES (VỊ TRÍ FILE)
+================================================================================
+
+Thư mục: server/seeds/
+
+1. 001_initial_data.js
+   - Seed pizzas (6 pizzas)
+   - Seed pizza_sizes (18 records - 6 pizzas x 3 sizes)
+   - Seed toppings (10 toppings)
+
+================================================================================
+                    LỆNH QUẢN LÝ DATABASE
+================================================================================
+
+Chạy migrations:
+npm run db:migrate
+
+Seed dữ liệu:
+npm run db:seed
+
+Rollback migration:
+cd server
+npm run db:rollback
+
+Reset database (xóa và tạo lại):
+cd server
+rm pizza.db
+cd ..
+npm run db:migrate
+npm run db:seed
+
+================================================================================
+                    QUAN HỆ GIỮA CÁC BẢNG
+================================================================================
+
+pizzas (1) ──→ (nhiều) pizza_sizes
+pizzas (1) ──→ (nhiều) order_items
+
+customers (1) ──→ (nhiều) orders
+
+orders (1) ──→ (nhiều) order_items
+
+order_items (nhiều) ──→ (nhiều) toppings
+  (thông qua bảng trung gian: order_item_toppings)
+
+================================================================================
+                    VÍ DỤ QUERY
+================================================================================
+
+-- Lấy tất cả pizzas với sizes
+SELECT p.*, ps.size, ps.size_factor
+FROM pizzas p
+JOIN pizza_sizes ps ON p.id = ps.pizza_id
+ORDER BY p.id, ps.size;
+
+-- Lấy tất cả toppings
+SELECT * FROM toppings ORDER BY price;
+
+-- Lấy chi tiết đơn hàng
+SELECT o.*, c.name as customer_name
+FROM orders o
+JOIN customers c ON o.customer_id = c.id
+WHERE o.id = ?;
+
+================================================================================
+
+
+
+
+

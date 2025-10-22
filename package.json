@@ -1,0 +1,25 @@
+{
+    "name": "pizza-online",
+    "version": "1.0.0",
+    "description": "Full-stack Pizza Online ordering system with Design Patterns",
+    "scripts": {
+        "dev": "concurrently \"npm run dev:server\" \"npm run dev:client\"",
+        "dev:server": "cd server && npm run dev",
+        "dev:client": "cd client && npm run dev",
+        "db:migrate": "cd server && npm run db:migrate",
+        "db:seed": "cd server && npm run db:seed",
+        "test": "cd server && npm test",
+        "install:all": "npm install && cd server && npm install && cd ../client && npm install"
+    },
+    "keywords": [
+        "pizza",
+        "design-patterns",
+        "express",
+        "react"
+    ],
+    "author": "",
+    "license": "MIT",
+    "devDependencies": {
+        "concurrently": "^8.2.2"
+    }
+}
